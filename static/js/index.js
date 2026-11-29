@@ -1,3 +1,6 @@
+const MIN_LOAD_TIME_MS = 250;
+
+
 // For rendering the final image from the buffer
 document.addEventListener("DOMContentLoaded", () => {
   const finalImageTag = document.getElementById("plot-image");
@@ -80,7 +83,6 @@ const addWave = (form, frequency) => {
   waveFormObj.appendChild(sliderElement);
   waveFormObj.appendChild(deleteButton);
 
-  console.log(typeof form);
   form.appendChild(waveFormObj);
 }
 
@@ -104,6 +106,9 @@ const loadProject = (target) => {
   const waveformSelect = document.getElementById("sig-type-select");
   const listenButton = document.getElementById("listen-button");
   const titleInput = document.getElementById("project-name-input")
+
+  const loadScreenDialog = document.getElementById("load-screen-dialog");
+  loadScreenOn(loadScreenDialog, "Loading the project...");
 
   // delete the old extra waveform items from the previous project
   waveformItems = document.querySelectorAll(".wave-form-item");
@@ -134,4 +139,26 @@ const loadProject = (target) => {
   // submit to the server to run the simulation instantly
   form.dispatchEvent(new Event('projectLoad'));
   listenButton.dispatchEvent(new Event('projectLoad'));
+
+  setTimeout(() => {
+    loadScreenOff(loadScreenDialog);
+  }, MIN_LOAD_TIME_MS);
+
+}
+
+
+// ----------------------------------------------------------------------------
+
+
+const loadScreenOn = (dialog, textStr) => {
+  const textDiv = dialog.querySelector("div");
+  console.log("load screen on");
+  textDiv.textContent = textStr;
+  dialog.showModal();
+}
+
+
+const loadScreenOff = (dialog) => {
+  console.log("load screen off");
+  dialog.close();
 }
