@@ -127,6 +127,9 @@ header h1 {
 #login-nav-container button:hover {
     background-color: rgb(76, 87, 181);
 }
+#login-nav-container button:active {
+    transform: translateY(0px);
+}
 
 
 #user-label {
