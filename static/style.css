@@ -182,6 +182,10 @@ button:hover {
     background-color: darkblue;
 }
 
+button:active {
+    transform: translateY(2px);
+}
+
 
 form select {
     height: 2rem;
