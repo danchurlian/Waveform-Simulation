@@ -28,7 +28,25 @@ document.addEventListener("DOMContentLoaded", () => {
         saveResultDebounce = false;
       }, SAVE_DISPLAY_TIME_MS);
     }
-  })
+  });
+
+
+
+  // login page, when successful, we can close the dialog immediately
+  const loginDialog = document.getElementById("login-dialog");
+  const loginConfirmedDialog = document.getElementById("login-confirmed-dialog");
+  const resultDiv = document.getElementById("login-result");
+
+  loginDialog.addEventListener("htmx:afterSettle", () => {
+    console.log("after login");
+    console.log(`${resultDiv.textContent} vs "Login success."`);
+
+    if (resultDiv.textContent === "Login success.") {
+      console.log("match");
+      loginDialog.close();
+      loginConfirmedDialog.showModal();
+    }
+  });
 });
 
 
